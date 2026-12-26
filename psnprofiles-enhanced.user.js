@@ -7,13 +7,30 @@
 // @homepageURL http://barokai.github.io/psnprofiles-enhanced/
 // @updateURL   https://github.com/Barokai/psnprofiles-enhanced/raw/master/psnprofiles-enhanced.user.js
 // @supportURL  https://github.com/Barokai/psnprofiles-enhanced/issues/new
-// @version     0.86
+// @version     0.87
 // @description On guide pages: adds a button to hide earend trophies, their description and links and uses a new style for earned trophies, On all pages: adds update button, On game pages: persist search string
 // @match       http*://psnprofiles.com/*
 // @grant       GM_addStyle
 // @require     http://code.jquery.com/jquery-latest.js
 // @copyright   2016+, Barokai
 // ==/UserScript==
+
+// One-time notice that the script is no longer maintained. It comes first and
+// uses plain DOM, so it shows even if something further down fails.
+(function() {
+	var key = '_psnpe_archived_notice';
+	if (window.top !== window.self || localStorage.getItem(key)) return;
+	var box = document.createElement('div');
+	box.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99999;max-width:340px;padding:14px 16px;background:#222;color:#fff;border:2px solid #bada55;border-radius:6px;font:14px/1.4 sans-serif';
+	box.textContent = 'PSNprofiles enhancements is no longer maintained. This was the last update. The script stays installed, but parts of it may stop working, and you can remove it in your userscript manager at any time. Thanks for using it! ';
+	var close = document.createElement('button');
+	close.textContent = 'OK';
+	close.style.cssText = 'display:block;margin-top:10px;padding:3px 14px;cursor:pointer;color:#222;background:#bada55;border:0;border-radius:4px';
+	close.onclick = function() { box.remove(); };
+	box.appendChild(close);
+	document.body.appendChild(box);
+	localStorage.setItem(key, '1');
+})();
 
 // better visible green for earned trophies, used before: #57FF3B
 /*jshint multistr: true */

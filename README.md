@@ -1,4 +1,7 @@
 # psnprofiles-enhanced
+
+> **Archived: this userscript is no longer maintained.** Version 0.87 is the last one. Parts of it may stop working as psnprofiles.com changes.
+
 ###This is a userscript for enhancing psnprofiles.com 
 
 [install-link]: https://github.com/Barokai/psnprofiles-enhanced/raw/master/psnprofiles-enhanced.user.js
